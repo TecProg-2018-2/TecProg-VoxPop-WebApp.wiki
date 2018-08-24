@@ -4,7 +4,7 @@
 * [Interface](#interface)
 * [Namespace](#namespace)
 * [Enum](#enum)
-* [`null` vs. `undefined`](#null-vs-undefined))
+* [`null` vs. `undefined`](#null-vs-undefined)
 * [Tabs vs. Spaces](#spaces)
 * [Array](#array)
 * [Parenteses](#parenteses)
