@@ -1,5 +1,6 @@
 * [Indentação](#indentação)
-* [Variaveis e Funções](#variável-e-função)
+* [Comentários](#comentário)
+* [Variáveis e Funções](#variável-e-função)
 * [Classe](#class)
 * [Interface](#interface)
 * [Namespace](#namespace)
@@ -35,6 +36,22 @@ var x = 1; var y = 2
 **Recomendado**
 ```ts
 var x = 1, y = 2;
+```
+## Comentários
+* Os comentários devem estar presentes nas `Classes` e nos `Métodos`.
+
+**Recomendado**
+```ts
+/**
+  *  Comentários
+  *  aqui dentro.
+  */
+```
+
+**Não recomendado**
+```ts
+  //  Comentários
+  //  aqui dentro.
 ```
 
 ## Classe
@@ -141,7 +158,7 @@ let foo = {x:123,y:undefined};
 let foo:{x:number,y?:number} = {x:123};
 ```
 
-* Use checagem *truthy* para**objetos** que possam ser `null` or `undefined`
+* Use checagem *truthy* para **objetos** que possam ser `null` or `undefined`
 
 **Não recomendado**
 ```ts
@@ -152,7 +169,7 @@ if (error === null)
 if (error)
 ```
 
-* Use `== undefined` / `!= undefined` (e não `===` / `!==`) para checar estados `null` / `undefined`.Nunca use outros valores para verificar (exemplo: `''`,`0`,`false`) e.g.
+* Use `== undefined` / `!= undefined` (e não `===` / `!==`) para checar estados `null` / `undefined`. Nunca use outros valores para verificar (exemplo: `''`,`0`,`false`) e.g.
 
 **Não recomendado**
 ```ts
