@@ -1,19 +1,55 @@
-* [Indentação](#indentação)
-* [Comentários](#comentários)
-* [Variáveis e Funções](#variável-e-função)
-* [Classe](#class)
-* [Interface](#interface)
-* [Namespace](#namespace)
-* [Enum](#enum)
-* [`null` vs. `undefined`](#null-vs-undefined)
-* [Tabs vs. Spaces](#spaces)
-* [Array](#array)
-* [Parenteses](#parenteses)
-* [Chaves](#chaves)
-* [Operações](#operações-matemáticas)
+[1. Formatação](#1-indentação)
+[2. Variáveis e Funções](#2-variável-e-função)
+[3. Comentários](#3-comentários)
+[4. Classe](#4-class)
+[5. Interface](#5-interface)
+[6. Namespace](#6-namespace)
+[7. Enum](#7-enum)
+[8. `null` vs. `undefined`](#8-null-vs-undefined)
+[9. Tabs vs. Spaces](#9-spaces)
+[10. Array](#10-array)
+[11. Parenteses](#11-parenteses)
+[12. Chaves](#12-chaves)
+[13. Operações](#13-operações-matemáticas)
 
+## 1. Formatação
+ 1.1. O código deve ser indentado com tabs, utilizando um tab (tamanho 4) para cada nível de indentação ou 4 espaços. <br/>
+ 1.2. O espaço entre dois blocos de código deve ser de apenas uma linha em branco (um enter). <br />
+ 1.3. É importante que a indentação dentro das chaves seja correta<br/>
 
-## Variável e Função
+1.3.1. Exemplo:
+**Não recomendado**
+```ts
+function algumaFuncao(a, b) {
+var c = 1;
+return inner;
+}
+```
+
+**Recomendado**
+```ts
+function algumaFuncao(a, b) {
+    var c = 1,
+        d = 2,
+        inner;
+    if (a > b) {
+        inner = function() {
+        return {
+            r: c - d
+        };
+    };
+    } else {
+        inner = function () {
+            return {
+                r: c + d
+            };
+        };
+    }
+    return inner;
+}
+```
+
+## 2. Variável e Função
 * Use `camelCase` para nome de funçoẽs e variáveis.
 
 **Não recomendado**
@@ -37,7 +73,7 @@ var x = 1; var y = 2
 ```ts
 var x = 1, y = 2;
 ```
-## Comentários
+## 3. Comentários
 * Os comentários em blocos: `Classes` e `Métodos`, devem ser feitos da seguinte forma:
 
 **Recomendado**
@@ -93,7 +129,7 @@ class Foo {
     baz() { }
 }
 ```
-## Interface
+## 4. Interface
 
 * Use `PascalCase` para nomes.
 
@@ -112,7 +148,7 @@ interface Foo {
 }
 ```
 
-## Namespace
+## 5. Namespace
 
 * Use `PascalCase` para nomes.
 
@@ -127,7 +163,7 @@ namespace Foo {
 }
 ```
 
-## Enum
+## 6. Enum
 
 * Use `PascalCase` para nomes em enums.
 
@@ -157,7 +193,7 @@ enum Color {
 }
 ```
 
-## Null vs. Undefined
+## 7. Null vs. Undefined
 
 * De preferência não use nenhum dos dois.
 
@@ -192,11 +228,11 @@ if (error !== null)
 if (error != undefined)
 ```
 
-## Array
+## 8. Array
 
 * Para arrays faça `foos:Foo[]` em vez de `foos:Array<Foo>`.
 
-## Parenteses
+## 9. Parenteses
 
 * Não deixe espaços na parte de dentro do parenteses.
 
@@ -209,7 +245,7 @@ if ( x < 10 )
 if (x < 10) 
 ```
 
-## Chaves
+## 10. Chaves
 
 * Após o uso das estruturas condicionais e metodos, deve se aplicar espaço antes de abrir chaves(ex: {}).
 * A primeira chave deve permanecer na mesma linha do operador.
@@ -235,7 +271,7 @@ if(variavel = 0) {
 }
 ```
 
-## Operações Matemáticas
+## 11. Operações Matemáticas
 
 * Deve-se colocar espaço entre operadores.
 
