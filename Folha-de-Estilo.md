@@ -38,7 +38,7 @@ var x = 1; var y = 2
 var x = 1, y = 2;
 ```
 ## Comentários
-* Os comentários devem estar presentes nas `Classes` e nos `Métodos`.
+* Os comentários em blocos: `Classes` e `Métodos`, devem ser feitos da seguinte forma:
 
 **Recomendado**
 ```ts
@@ -52,6 +52,18 @@ var x = 1, y = 2;
 ```ts
   //  Comentários
   //  aqui dentro.
+```
+
+* Os comentários simples, devem ser feitos da seguinte forma:
+
+**Recomendado**
+```ts
+/* Comentário aqui dentro. */
+```
+
+**Não recomendado**
+```ts
+  //  Comentário aqui dentro.
 ```
 
 ## Classe
