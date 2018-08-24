@@ -1,5 +1,5 @@
 * [Indentação](#indentação)
-* [Comentários](#comentário)
+* [Comentários](#comentários)
 * [Variáveis e Funções](#variável-e-função)
 * [Classe](#class)
 * [Interface](#interface)
