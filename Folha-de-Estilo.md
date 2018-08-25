@@ -1,16 +1,16 @@
-[1. Formatação](#1-indentação)
-[2. Variáveis e Funções](#2-variável-e-função)
-[3. Comentários](#3-comentários)
-[4. Classe](#4-class)
-[5. Interface](#5-interface)
-[6. Namespace](#6-namespace)
-[7. Enum](#7-enum)
-[8. `null` vs. `undefined`](#8-null-vs-undefined)
-[9. Tabs vs. Spaces](#9-spaces)
-[10. Array](#10-array)
-[11. Parenteses](#11-parenteses)
-[12. Chaves](#12-chaves)
-[13. Operações](#13-operações-matemáticas)
+[1. Formatação](#1-indentação)<br />
+[2. Variáveis e Funções](#2-variável-e-função)<br />
+[3. Comentários](#3-comentários)<br />
+[4. Classe](#4-class)<br />
+[5. Interface](#5-interface)<br />
+[6. Namespace](#6-namespace)<br />
+[7. Enum](#7-enum)<br />
+[8. `null` vs. `undefined`](#8-null-vs-undefined)<br />
+[9. Tabs vs. Spaces](#9-spaces)<br />
+[10. Array](#10-array)<br />
+[11. Parenteses](#11-parenteses)<br />
+[12. Chaves](#12-chaves)<br />
+[13. Operações](#13-operações-matemáticas)<br />
 
 ## 1. Formatação
  1.1. O código deve ser indentado com tabs, utilizando um tab (tamanho 4) para cada nível de indentação ou 4 espaços. <br/>
