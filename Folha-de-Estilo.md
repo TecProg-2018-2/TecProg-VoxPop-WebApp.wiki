@@ -1,16 +1,15 @@
-[1. Formatação](#1-indentação)<br />
+[1. Formatação](#1-formatação)<br />
 [2. Variáveis e Funções](#2-variável-e-função)<br />
 [3. Comentários](#3-comentários)<br />
-[4. Classe](#4-class)<br />
+[4. Classe](#4-classe)<br />
 [5. Interface](#5-interface)<br />
 [6. Namespace](#6-namespace)<br />
 [7. Enum](#7-enum)<br />
 [8. `null` vs. `undefined`](#8-null-vs-undefined)<br />
-[9. Tabs vs. Spaces](#9-spaces)<br />
-[10. Array](#10-array)<br />
-[11. Parenteses](#11-parenteses)<br />
-[12. Chaves](#12-chaves)<br />
-[13. Operações](#13-operações-matemáticas)<br />
+[9. Array](#9-array)<br />
+[10. Parenteses](#10-parenteses)<br />
+[11. Chaves](#11-chaves)<br />
+[12. Operações](#12-operações-matemáticas)<br />
 
 ## 1. Formatação
  1.1. O código deve ser indentado com tabs, utilizando um tab (tamanho 4) para cada nível de indentação ou 4 espaços. <br/>
@@ -102,7 +101,7 @@ var x = 1, y = 2;
   //  Comentário aqui dentro.
 ```
 
-## Classe
+## 4. Classe
 * Use `PascalCase` para nome de classes.
 
 **Não recomendado**
@@ -129,7 +128,7 @@ class Foo {
     baz() { }
 }
 ```
-## 4. Interface
+## 5. Interface
 
 * Use `PascalCase` para nomes.
 
@@ -148,7 +147,7 @@ interface Foo {
 }
 ```
 
-## 5. Namespace
+## 6. Namespace
 
 * Use `PascalCase` para nomes.
 
@@ -163,7 +162,7 @@ namespace Foo {
 }
 ```
 
-## 6. Enum
+## 7. Enum
 
 * Use `PascalCase` para nomes em enums.
 
@@ -193,7 +192,7 @@ enum Color {
 }
 ```
 
-## 7. Null vs. Undefined
+## 8. Null vs. Undefined
 
 * De preferência não use nenhum dos dois.
 
@@ -228,11 +227,11 @@ if (error !== null)
 if (error != undefined)
 ```
 
-## 8. Array
+## 9. Array
 
 * Para arrays faça `foos:Foo[]` em vez de `foos:Array<Foo>`.
 
-## 9. Parenteses
+## 10. Parenteses
 
 * Não deixe espaços na parte de dentro do parenteses.
 
@@ -245,7 +244,7 @@ if ( x < 10 )
 if (x < 10) 
 ```
 
-## 10. Chaves
+## 11. Chaves
 
 * Após o uso das estruturas condicionais e metodos, deve se aplicar espaço antes de abrir chaves(ex: {}).
 * A primeira chave deve permanecer na mesma linha do operador.
@@ -270,8 +269,33 @@ if(variavel = 0) {
    // código 
 }
 ```
+* Quando dentro de colchetes, cada bloco deve ser separado com um enter, deixando as chaves em cada linha
 
-## 11. Operações Matemáticas
+**Não recomendado**
+```ts
+datasets: [{
+   label: a,
+   data: b,},
+   { label: c,
+   data d,}
+]
+```
+
+**Recomendado**
+```ts
+datasets: [
+    {
+        label: a,
+        data: b,
+    },
+    {
+        label: c,
+        data: d,
+    }
+]
+```
+
+## 12. Operações Matemáticas
 
 * Deve-se colocar espaço entre operadores.
 
