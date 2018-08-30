@@ -16,7 +16,7 @@
  1.2. O espaço entre dois blocos de código deve ser de apenas uma linha em branco (um enter). <br />
  1.3. É importante que a indentação dentro das chaves seja correta<br/>
 
-1.3.1. Exemplo:
+1.3.1. Exemplo:<br />
 **Não recomendado**
 ```ts
 function algumaFuncao(a, b) {
