@@ -47,6 +47,16 @@ function algumaFuncao(a, b) {
     return inner;
 }
 ```
+1.4. O construtor deve estar formatado desta forma:
+```ts
+ constructor(
+    private router: Router,
+    private requester: RequestsService,
+    private cookieService: CookieService,
+    private token: TokenService,
+    private validator: InputValidatorService
+  ) { }
+```
 
 ## 2. Variável e Função
 * Use `camelCase` para nome de funçoẽs e variáveis.
