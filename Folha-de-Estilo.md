@@ -12,7 +12,7 @@
 [12. Operações](#12-operações-matemáticas)<br />
 
 ## 1. Formatação
- 1.1. O código deve ser indentado com tabs, utilizando um tab (tamanho 4) para cada nível de indentação ou 4 espaços. <br/>
+ 1.1. O código deve ser indentado com tabs, utilizando um tab (tamanho 2) para cada nível de indentação ou 2 espaços. <br/>
  1.2. O espaço entre dois blocos de código deve ser de apenas uma linha em branco (um enter). <br />
  1.3. É importante que a indentação dentro das chaves seja correta<br/>
 
