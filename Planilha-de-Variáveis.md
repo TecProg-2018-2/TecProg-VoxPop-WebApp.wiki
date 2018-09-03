@@ -1,0 +1,1 @@
+[![](https://uploaddeimagens.com.br/images/001/592/471/original/front_variaveis.png?1535939891)](https://uploaddeimagens.com.br/images/001/592/471/original/front_variaveis.png?1535939891)
