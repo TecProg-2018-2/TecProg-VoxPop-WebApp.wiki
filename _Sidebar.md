@@ -12,5 +12,9 @@
 ******
 
 #### Modulo 4
+* [Assertivas]
+* [Não acredite em ninguém]
+* [Verificar valores de retorno]
+* [Design by Contract]
 
 ******
