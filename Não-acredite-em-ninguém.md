@@ -1,7 +1,10 @@
 ## Exemplos 
 
 ```ts
- if (offset < 1 || isNaN(Number(offset))) {
+  loadPage(offset) {
+    let request: any;
+
+    if (offset < 1 || isNaN(Number(offset))) {
       alert('Número de páginas inválido, favor digitar um número positivo');
     } else {
       this.offset = Number(offset);
@@ -19,4 +22,5 @@
         this.proposition = [];
       }
     }
+  }
 ```
