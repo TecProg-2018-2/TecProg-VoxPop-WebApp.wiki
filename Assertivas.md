@@ -16,9 +16,6 @@ export class AssertComponent {
 ```
 
 ## Exemplo de Asservitas
-```ts
-this.assert.assert(user.username!=null, 'Usuário vazio');
-```
 
 ```ts
 if ( isNaN(Number(this.offset)) && isNaN(Number(this.pages)) ) {
