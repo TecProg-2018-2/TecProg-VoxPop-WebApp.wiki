@@ -15,6 +15,5 @@
 * [Assertivas](Assertivas)
 * [Não acredite em ninguém](Não-acredite-em-ninguém)
 * [Verificar valores de retorno](Verificar-valores-de-retorno)
-* [Design by Contract](Design-by-Contract)
 
 ******
