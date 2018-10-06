@@ -13,7 +13,6 @@
 
 #### Modulo 4
 * [Assertivas](Assertivas)
-* [Não acredite em ninguém](Não-acredite-em-ninguém)
-* [Verificar valores de retorno](Verificar-valores-de-retorno)
+* [Não acredite em ninguém e verficar valores de retorno](Não-acredite-em-ninguém-e-verificar-valores-de-retorno)
 
 ******
