@@ -20,6 +20,7 @@
         return request;
       } else {
         this.proposition = [];
+        this.assert.ok(request === [] || request === null, 'Falha na requisição');
       }
     }
   }
