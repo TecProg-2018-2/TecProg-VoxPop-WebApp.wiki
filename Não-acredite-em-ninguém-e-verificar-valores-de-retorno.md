@@ -25,3 +25,13 @@
     }
   }
 ```
+
+```ts
+checkRegister(success) {
+    if (success === 'true') {
+       const registerAlert: string = document.getElementById('registerAlert').style.display = 'block';
+    }
+
+    this.assert.ok(success=='true');
+}
+```
