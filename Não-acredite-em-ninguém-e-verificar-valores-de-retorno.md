@@ -16,7 +16,7 @@
         this.assert.ok(!isNaN(Number(this.offset)) || !isNaN(Number(this.pages)), 'Página não encontrada');
       }
 
-      if (request !== []) {
+      if (request !== [] || request !== null) {
         return request;
       } else {
         this.proposition = [];
