@@ -13,7 +13,7 @@
       if ( isNaN(Number(this.offset)) ) {
         this.handlePropositionsResponse(this.offset);
       } else {
-        this.assert(!isNaN(Number(this.offset)) || !isNaN(Number(this.pages)), 'Página não encontrada');
+        this.assert.ok(!isNaN(Number(this.offset)) || !isNaN(Number(this.pages)), 'Página não encontrada');
       }
 
       if (request !== []) {
