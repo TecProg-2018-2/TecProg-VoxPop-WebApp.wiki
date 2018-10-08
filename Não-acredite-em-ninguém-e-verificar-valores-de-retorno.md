@@ -10,7 +10,7 @@
       this.offset = Number(offset);
       request =  this.requester.getProposition(this.itemsPerPage, (this.offset - 1) * this.itemsPerPage);
 
-      if ( isNaN(Number(this.offset)) && isNaN(Number(this.pages)) ) {
+      if ( isNaN(Number(this.offset)) ) {
         this.handlePropositionsResponse(this.offset);
       } else {
         this.assert(!isNaN(Number(this.offset)) || !isNaN(Number(this.pages)), 'Página não encontrada');
