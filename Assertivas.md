@@ -16,7 +16,7 @@ this.assert.ok(request.contactReason != '' && request.email != '' &&
 this.tokenValue = this.token.getToken();
 this.token.checkToken(this.tokenValue);
 
-this.assert.assert(this.tokenValue == null, 'Token vazio');
+this.assert.ok(this.tokenValue == null, 'Token vazio');
 
 this.token.filterLoginPage(this.tokenValue);
 ```
