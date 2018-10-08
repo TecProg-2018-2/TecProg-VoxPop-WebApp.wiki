@@ -21,3 +21,22 @@ this.assert.ok(this.tokenValue == null, 'Token vazio');
 this.token.filterLoginPage(this.tokenValue);
 ```
 
+```ts
+  registerUserHandler(request) {
+    this.assert.notEqual(request, 'null' || 'undefined');
+    request.subscribe(response => {
+      const statusUser = response.status;
+      /*
+      * If request is successful, the route navigate to login and cookie set true login
+      */
+      if (this.requester.didSucceed(statusUser)) {
+        this.router.navigate(['login']);
+        this.cookieService.set('success', 'true');
+      }
+    },
+      error => {
+        const statusAuth = error.status;
+        this.validator.errorHandler(statusAuth);
+      });
+  }
+```
