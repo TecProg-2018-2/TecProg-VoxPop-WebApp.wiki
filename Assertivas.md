@@ -40,3 +40,13 @@ this.token.filterLoginPage(this.tokenValue);
       });
   }
 ```
+
+```ts
+ isPasswordValid(password) {
+    this.assert(password === '', 'A senha inserida está vazia');
+    if (password.length > 5 && password.length < 50) {
+      return true;
+    }
+    return false;
+  }
+```
