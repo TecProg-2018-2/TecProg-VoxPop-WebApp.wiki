@@ -14,3 +14,12 @@ if ( isNaN(Number(this.offset)) && isNaN(Number(this.pages)) ) {
 }
 ```
 
+```ts
+this.tokenValue = this.token.getToken();
+this.token.checkToken(this.tokenValue);
+
+this.assert.assert(this.tokenValue == null, 'Token vazio');
+
+this.token.filterLoginPage(this.tokenValue);
+```
+
