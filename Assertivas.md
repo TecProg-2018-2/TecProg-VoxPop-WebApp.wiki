@@ -7,11 +7,9 @@ this.assert.ok(request.contactReason != '' && request.email != '' &&
 ```
 
 ```ts
-if ( isNaN(Number(this.offset)) && isNaN(Number(this.pages)) ) {
   this.handlePropositionsResponse(this.offset);
-} else {
   this.assert.ok(!isNaN(Number(this.offset)) || !isNaN(Number(this.pages)), 'Página não encontrada');
-}
+
 ```
 
 ```ts
