@@ -48,3 +48,19 @@ After
         document.getElementById('contactSuccess').style.display = 'none';
       }
 ```
+
+## Example 2
+Before
+```ts
+input = {
+    topic: '',
+    email: '',
+    contactReason: '',
+    text: ''
+  };
+```
+
+After
+```ts
+ input: MessageModel;
+```
