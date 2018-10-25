@@ -16,3 +16,8 @@
 * [Não acredite em ninguém e verficar valores de retorno](Não-acredite-em-ninguém-e-verificar-valores-de-retorno)
 
 ******
+
+#### Modulo 5
+* [Técnicas](Técnicas)
+
+******
