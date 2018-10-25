@@ -1,6 +1,6 @@
 # Examples
 
-## Example 1 
+## Example 1 - Prioritize clarity (T22) e Default Behavior (T23)
 Before
 ```ts
 errorHandler(statusRequest: any) {
@@ -32,7 +32,7 @@ errorHandler(statusRequest: any) {
   }
 ```
 
-## Example 2
+## Example 2 - Prioritize clarity (T22) e Default Behavior (T23)
 Before
 ```ts
 if (this.requester.didSucceed(statusMsg)) {
@@ -49,7 +49,7 @@ After
       }
 ```
 
-## Example 2
+## Example 3 - Use standard language constructs (T27)
 Before
 ```ts
 input = {
