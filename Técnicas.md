@@ -1,7 +1,7 @@
 # Examples
 
 ## Example 1 
-After
+Before
 ```ts
 errorHandler(statusRequest: any) {
     if (statusRequest === 401) {
@@ -20,7 +20,7 @@ errorHandler(statusRequest: any) {
   }
 ```
 
-Before
+After
 ```ts
 errorHandler(statusRequest: any) {
     if (statusRequest === 401 || statusRequest === 500 || statusRequest === 400) {
@@ -30,4 +30,21 @@ errorHandler(statusRequest: any) {
       return false;
     }
   }
+```
+
+## Example 2
+Before
+```ts
+if (this.requester.didSucceed(statusMsg)) {
+        document.getElementById('contactSuccess').style.display = 'block';
+      }
+```
+
+After
+```ts
+ if (this.requester.didSucceed(statusMsg)) {
+        document.getElementById('contactSuccess').style.display = 'block';
+      } else {
+        document.getElementById('contactSuccess').style.display = 'none';
+      }
 ```
