@@ -18,6 +18,6 @@
 ******
 
 #### Modulo 5
-* [Técnicas](Técnicas)
+* [Techniques](Techniques)
 
 ******
