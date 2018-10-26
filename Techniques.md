@@ -23,15 +23,15 @@ errorHandler(statusRequest: any) {
 After
 ```ts
 errorHandler(statusRequest: any) {
-    let status;
+    let statusError;
     
    if (statusRequest === 401 || statusRequest === 500 || statusRequest === 400) {
       document.getElementById('contactFail').style.display = 'block';
-      status = true;
+      statusError = true;
     } else {
-      status = false;
+      statusError = false;
     }
-    return status;
+    return statusError;
   }
 ```
 
