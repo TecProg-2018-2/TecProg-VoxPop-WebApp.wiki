@@ -110,3 +110,47 @@ export class ParlimentarianCompModel  {
         ) {}
 }
 ```
+
+## Example 4 - Don't let others touch where they should not (T24)
+
+Before
+```ts
+  valueErrorHandler: string = '';
+  valuePassword: string = '';
+  valueInvalidPassword: string = '';
+  valueUsername: string = '';
+  valueEmail: string = '';
+  valueInvalidInput: string = '';
+  password: string = '';
+  confirmPassword: string = '';
+  username: string = '';
+  statusPassword: boolean = false;
+  statusValidPassword: boolean = false;
+  statusUsername: boolean = false;
+  statusEmail: boolean = false;
+  colorDanger: string = '#d9534f'; 
+  colorSucess: string = '#5cb85c'; 
+  assert = require('assert');
+
+```
+
+After
+```ts
+  public valueErrorHandler: string = '';
+  public valuePassword: string = '';
+  public valueInvalidPassword: string = '';
+  public valueUsername: string = '';
+  public valueEmail: string = '';
+  public valueInvalidInput: string = '';
+  private password: string = '';
+  private confirmPassword: string = '';
+  public username: string = '';
+  private statusPassword: boolean = false;
+  private statusValidPassword: boolean = false;
+  private statusUsername: boolean = false;
+  private statusEmail: boolean = false;
+  private colorDanger: string = '#d9534f'; 
+  private colorSucess: string = '#5cb85c'; 
+  private assert = require('assert');
+
+```
