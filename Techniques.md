@@ -74,8 +74,7 @@ export class MessageModel {
 }
 ```
 
-***
-
+## Example 3 - Use standard language constructs (T27)
 Before
 ```ts
 parlimentarian: any = {
