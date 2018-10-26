@@ -82,10 +82,10 @@ After
 
   filterLoginPage(token: any) {
     if (token === '') {
-     // Nothing to do
+     this.router.navigate(['']);
+     return true;
     }else {
-      this.router.navigate(['']);
-      return true;
+     // Nothing to do
     }
 }
 ```
