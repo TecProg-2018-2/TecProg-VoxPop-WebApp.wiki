@@ -185,30 +185,3 @@ After
   private assert = require('assert');
 
 ```
-
-## Example 7 - Use standard language constructs (T27)
-Before
-```ts
-input = {
-    topic: '',
-    email: '',
-    contactReason: '',
-    text: ''
-  };
-```
-
-After
-```ts
- input: MessageModel;
-
-export class MessageModel {
-    constructor(
-        public topic: string,
-        public email: string,
-        public contactReason: string,
-        public text: string,
-    ) { }
-}
-```
-
-
