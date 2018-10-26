@@ -77,12 +77,12 @@ After
       this.router.navigate(['login']);
       return true;
     }else {
-       return false;
+       // Nothing to do
   }
 
   filterLoginPage(token: any) {
     if (token === '') {
-     return false;
+     // Nothing to do
     }else {
       this.router.navigate(['']);
       return true;
