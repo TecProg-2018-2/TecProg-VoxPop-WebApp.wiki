@@ -342,6 +342,5 @@ After
             document.getElementById('alert-invalid').style.display = 'block';
             //Técnica: Código simples.
         }
-        return; //Técnica: Equilibrar com return;
     }
 ```
