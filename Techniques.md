@@ -49,7 +49,37 @@ After
       }
 ```
 
-## Example 3 - Use standard language constructs (T27)
+## Example 3 - Default behavior (T23)
+  input-validator.service.ts
+Before
+```ts
+    if (!validPassword) {
+      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
+      document.getElementById('alert-invalid-password').style.display = 'block';
+      this.statusValidPassword = false;
+      this.borderColor('password', this.colorDanger);
+    } else {
+      document.getElementById('alert-invalid-password').style.display = 'none';
+      this.statusValidPassword = true;
+      this.borderColor('password', this.colorSucess);
+    }
+```
+
+After
+```ts
+    if(validPassword) {
+      document.getElementById('alert-invalid-password').style.display = 'none';
+      this.statusValidPassword = true;
+      this.borderColor('password', this.colorSucess);
+    } else {
+      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
+      document.getElementById('alert-invalid-password').style.display = 'block';
+      this.statusValidPassword = false;
+      this.borderColor('password', this.colorDanger);
+    }
+```
+
+## Example 4 - Use standard language constructs (T27)
 Before
 ```ts
 input = {
@@ -74,7 +104,7 @@ export class MessageModel {
 }
 ```
 
-## Example 3 - Use standard language constructs (T27)
+## Example 5 - Use standard language constructs (T27)
 Before
 ```ts
 parlimentarian: any = {
@@ -111,7 +141,7 @@ export class ParlimentarianCompModel  {
 }
 ```
 
-## Example 4 - Don't let others touch where they should not (T24)
+## Example 6 - Don't let others touch where they should not (T24)
 input-validator.service.ts
 
 Before
@@ -156,33 +186,5 @@ After
 
 ```
 
-## Example 5 - Default behavior (T23)
-  input-validator.service.ts
-Before
-```ts
-    if (!validPassword) {
-      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
-      document.getElementById('alert-invalid-password').style.display = 'block';
-      this.statusValidPassword = false;
-      this.borderColor('password', this.colorDanger);
-    } else {
-      document.getElementById('alert-invalid-password').style.display = 'none';
-      this.statusValidPassword = true;
-      this.borderColor('password', this.colorSucess);
-    }
-```
 
-After
-```ts
-    if(validPassword) {
-      document.getElementById('alert-invalid-password').style.display = 'none';
-      this.statusValidPassword = true;
-      this.borderColor('password', this.colorSucess);
-    } else {
-      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
-      document.getElementById('alert-invalid-password').style.display = 'block';
-      this.statusValidPassword = false;
-      this.borderColor('password', this.colorDanger);
-    }
-```
 
