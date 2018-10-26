@@ -81,7 +81,7 @@ After
   }
 
   filterLoginPage(token: any) {
-    if (token === '') {
+    if (token !== '') {
      this.router.navigate(['']);
      return true;
     }else {
