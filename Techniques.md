@@ -52,7 +52,46 @@ After
       }
 ```
 
-## Example 3 - Default behavior (T23)
+## Example 3 - Prioritize clarity (T22) e Default Behavior (T23)
+Before
+```ts
+  filterRestrictPage(token: any) {
+    if (token === '') {
+      this.router.navigate(['login']);
+      return true;
+    }
+  }
+
+  filterLoginPage(token: any) {
+    if (token !== '') {
+      this.router.navigate(['']);
+      return true;
+    }
+}
+```
+
+After
+```ts
+  filterRestrictPage(token: any) {
+    if (token === '') {
+      this.router.navigate(['login']);
+      return true;
+    }else {
+       return false;
+  }
+
+  filterLoginPage(token: any) {
+    if (token === '') {
+     return false;
+    }else {
+      this.router.navigate(['']);
+      return true;
+    }
+}
+```
+
+
+## Example 4 - Default behavior (T23)
   input-validator.service.ts
 Before
 ```ts
@@ -82,7 +121,7 @@ After
     }
 ```
 
-## Example 4 - Use standard language constructs (T27)
+## Example 5 - Use standard language constructs (T27)
 Before
 ```ts
 input = {
@@ -107,7 +146,7 @@ export class MessageModel {
 }
 ```
 
-## Example 5 - Use standard language constructs (T27)
+## Example 6 - Use standard language constructs (T27)
 Before
 ```ts
 parlimentarian: any = {
@@ -144,7 +183,7 @@ export class ParlimentarianCompModel  {
 }
 ```
 
-## Example 6 - Don't let others touch where they should not (T24)
+## Example 7 - Don't let others touch where they should not (T24)
 input-validator.service.ts
 
 Before
