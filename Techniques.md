@@ -321,3 +321,27 @@ After
     }
   ];
 ```
+
+## Example 11 - Simple code and good presentation(T21))
+login.component.ts
+
+Before
+```ts
+    errorHandler(status) {
+        if (status === 400) {
+            document.getElementById('alert-invalid').style.display = 'block';
+            return false;
+        }
+    }
+```
+
+After
+```ts
+    errorHandler(status) {
+        if (status === 400) {
+            document.getElementById('alert-invalid').style.display = 'block';
+            //Técnica: Código simples.
+        }
+        return; //Técnica: Equilibrar com return;
+    }
+```
