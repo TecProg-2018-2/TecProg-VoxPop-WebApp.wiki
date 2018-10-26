@@ -155,3 +155,34 @@ After
   private assert = require('assert');
 
 ```
+
+## Example 5 - Default behavior (T23)
+  input-validator.service.ts
+Before
+```ts
+    if (!validPassword) {
+      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
+      document.getElementById('alert-invalid-password').style.display = 'block';
+      this.statusValidPassword = false;
+      this.borderColor('password', this.colorDanger);
+    } else {
+      document.getElementById('alert-invalid-password').style.display = 'none';
+      this.statusValidPassword = true;
+      this.borderColor('password', this.colorSucess);
+    }
+```
+
+After
+```ts
+    if(validPassword) {
+      document.getElementById('alert-invalid-password').style.display = 'none';
+      this.statusValidPassword = true;
+      this.borderColor('password', this.colorSucess);
+    } else {
+      this.valueInvalidPassword = 'Sua senha deve ter no mínimo 6 caracteres';
+      document.getElementById('alert-invalid-password').style.display = 'block';
+      this.statusValidPassword = false;
+      this.borderColor('password', this.colorDanger);
+    }
+```
+
