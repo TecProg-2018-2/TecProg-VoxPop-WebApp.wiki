@@ -248,3 +248,12 @@ After
 
 ```
 
+## Example 9 - Resource Manipulation (T26)
+
+After 
+```ts
+  ngOnDestroy() {
+    this.user.destroy();
+  }
+```
+
