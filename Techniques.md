@@ -322,7 +322,7 @@ After
   ];
 ```
 
-## Example 11 - Simple code and good presentation(T21))
+## Example 11 - Simple code and good presentation(T21)
 login.component.ts
 
 Before
@@ -342,5 +342,54 @@ After
             document.getElementById('alert-invalid').style.display = 'block';
             //Técnica: Código simples.
         }
+    }
+```
+
+## Example 12 - Simple code and good presentation(T21)
+login.component.ts
+
+Before
+```ts
+    handleLoginResponse(request) {
+        request.subscribe(response => {
+            if (this.requester.didSucceed(response.status)) {
+                this.cookieService.set('basic_token', response.body['token']);
+                this.cookieService.set('userID', response.body['id']);
+                this.cookieService.set('userUsername', response.body['username']);
+                this.cookieService.set('userFirstName', response.body['first_name']);
+                this.cookieService.set('userLastName', response.body['last_name']);
+                this.router.navigate(['']);
+                this.logging = false;
+            }
+        },
+            error => {
+                console.log(error);
+                const statusAuth = error.status;
+                this.errorHandler(statusAuth);
+                this.logging = false;
+            });
+    }
+```
+
+After
+```ts
+    handleLoginResponse(request) {
+        request.subscribe(success=> {
+            if (this.requester.didSucceed(success.status)) { // Técnica: Deixa o caminho feliz claro
+                this.cookieService.set('basic_token', success.body['token']);
+                this.cookieService.set('userID', success.body['id']);
+                this.cookieService.set('userUsername', success.body['username']);
+                this.cookieService.set('userFirstName', success.body['first_name']);
+                this.cookieService.set('userLastName', success.body['last_name']);
+                this.router.navigate(['']);
+                this.logging = false;
+            }
+        },
+            error => {
+                console.log(error);
+                const statusAuth = error.status;
+                this.errorHandler(statusAuth);
+                this.logging = false;
+            });
     }
 ```
