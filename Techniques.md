@@ -98,15 +98,17 @@ After
 
 export class ParlimentarianCompModel  {
     constructor(
+        public id: number =0,
         public name: string,
         public gender: string,
-        public political_party: string,
+        public partido: string,
         public federal_unit: string,
         public photo: string,
         public birth_date: string,
         public education: string,
         public email: string,
         public compatibility: string,
-    ) { }
+        ){}
+
 }
 ```
