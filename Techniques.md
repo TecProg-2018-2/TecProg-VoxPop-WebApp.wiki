@@ -1,6 +1,6 @@
 # Examples
 
-## Example 1 - Prioritize clarity (T22) e Default Behavior (T23)
+## Example 1 - Prioritize clarity (T22) and Default Behavior (T23)
 Before
 ```ts
 errorHandler(statusRequest: any) {
@@ -35,7 +35,7 @@ errorHandler(statusRequest: any) {
   }
 ```
 
-## Example 2 - Prioritize clarity (T22) e Default Behavior (T23)
+## Example 2 - Prioritize clarity (T22) and Default Behavior (T23)
 Before
 ```ts
 if (this.requester.didSucceed(statusMsg)) {
@@ -52,7 +52,7 @@ After
       }
 ```
 
-## Example 3 - Prioritize clarity (T22) e Default Behavior (T23)
+## Example 3 - Prioritize clarity (T22) and Default Behavior (T23)
 Before
 ```ts
   filterRestrictPage(token: any) {
@@ -91,7 +91,7 @@ After
 ```
 
 
-## Example 4 - Default behavior (T23)
+## Example 4 - Prioritize clarity (T22) and Default behavior (T23)
   input-validator.service.ts
 Before
 ```ts
