@@ -73,3 +73,40 @@ export class MessageModel {
     ) { }
 }
 ```
+
+***
+
+Before
+```ts
+parlimentarian: any = {
+    name: '',
+    gender: '',
+    partido: '',
+    federal_unit: '',
+    photo: '',
+    birth_date: '',
+    education: '',
+    email: '',
+    compatibility: '',
+  };
+```
+
+After
+```ts
+ parlimentarian: ParlimentarianCompModel;
+
+
+export class ParlimentarianCompModel  {
+    constructor(
+        public name: string,
+        public gender: string,
+        public political_party: string,
+        public federal_unit: string,
+        public photo: string,
+        public birth_date: string,
+        public education: string,
+        public email: string,
+        public compatibility: string,
+    ) { }
+}
+```
