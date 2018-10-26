@@ -227,3 +227,24 @@ After
   private assert = require('assert');
 
 ```
+
+## Example 8 - Simple code and good presentation(T21) and Do not let others touch where they should not(T24) 
+login.component.ts
+
+Before
+```ts
+  valueInvalidMsg: string = 'Usuário ou senha inválida';
+  tokenValue: string = '';
+  registerSuccess: string = '';
+  logging: boolean = false;
+
+```
+
+After 
+```ts
+ //Técinica: Código simples e boa apresentação
+ private logging: boolean = false; //Técnica: Não deixe que os outros mexam onde não devem. Private
+ private assert = require('assert'); //Técnica: Não deixe que os outros mexam onde não devem. Private
+
+```
+
