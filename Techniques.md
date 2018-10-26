@@ -256,4 +256,68 @@ After
     this.user.destroy();
   }
 ```
+## Example 10 - Simple code and good presentation(T21) and Do not let others touch where they should not(T24) 
+my-pls.component.ts
 
+Before
+
+```ts
+  term: string = '';
+  tokenValue: string = '';
+  showEditButtons: boolean = false;
+  pages: number = 1;
+  offset: number = 0;
+  itemsPerPage: number = 10;
+  votePosition: number;
+  userId: number;
+  numberPLsVoted: number;
+  propositionVote: any;
+  loading = true;
+
+  proposition: any = [
+    {
+      option: null,
+      proposition_id: null,
+      proposition_type: '',
+      proposition_type_initials: '',
+      number: null,
+      year: null,
+      abstract: '',
+      processing: '',
+      situation: '',
+      url_full: ''
+    }
+  ];
+```
+
+After
+
+```ts
+ //Técnica: Código organizado.    
+  public showEditButtons: boolean = false;
+  public pages: number = 1;
+  public offset: number = 0;
+  public votePosition: number;
+  public propositionVote: any;
+  public loading = true;
+
+  //Técnica: Não deixe que os outros mexam onde não devem.     
+  private itemsPerPage: number = 10;
+  private userId: number;
+  private assert = require('assert'); 
+
+  public proposition: any = [
+    {
+      option: null,
+      proposition_id: null,
+      proposition_type: '',
+      proposition_type_initials: '',
+      number: null,
+      year: null,
+      abstract: '',
+      processing: '',
+      situation: '',
+      url_full: ''
+    }
+  ];
+```
