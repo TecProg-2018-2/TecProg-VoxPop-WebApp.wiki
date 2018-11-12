@@ -101,4 +101,6 @@ handleError(error: any) {
 ![](https://i.imgur.com/1Fbwofg.png)
 
 
+## Tests
+![](https://i.imgur.com/uSbS2pJ.png)
 
