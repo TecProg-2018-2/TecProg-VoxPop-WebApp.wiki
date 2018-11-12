@@ -42,3 +42,53 @@ this.logger.error(error);
 this.logger.info('Error status');
 this.logger.info(statusRequest);
 ```
+
+## Example 2 - Handle error (T32)
+
+Before
+```ts
+if (statusRequest === 401 || statusRequest === 500 || statusRequest === 400) {
+      document.getElementById('contactFail').style.display = 'block';
+      return true;
+    }
+      return false;
+  }
+```
+
+After
+```ts
+handleError(error: any) {
+    const httpErrorCode = error.status;
+
+    switch (httpErrorCode) {
+      case 401:
+        document.getElementById('contactFail').style.display = 'block';
+        this.router.navigateByUrl('/login');
+        break;
+
+      case 400:
+        document.getElementById('contactFail').style.display = 'block';
+        this.showError(error.message);
+        break;
+
+      case 500:
+        this.showError('Internal Server error');
+        break;
+
+      default:
+        this.showError(ContactUsComponent.REFRESH_PAGE_ON_TOAST_CLICK_MESSAGE);
+    }
+}
+
+  private showError(message: string) {
+    this.toastManager.error(message, ContactUsComponent.DEFAULT_ERROR_TITLE, { dismiss: 'controlled'}).then((toast: Toast) => {
+            const currentToastId: number = toast.id;
+            this.toastManager.onClickToast().subscribe(clickedToast => {
+                if (clickedToast.id === currentToastId) {
+                    this.toastManager.dismissToast(toast);
+                    window.location.reload();
+                }
+            });
+        });
+  }
+```
