@@ -43,6 +43,16 @@ this.logger.info('Error status');
 this.logger.info(statusRequest);
 ```
 
+```ts
+/**
+ * Method responsible for call user logout into header	 * Method responsible for call user logout into header
+ */	
+  callLogout() {
+    this.appComponent.logout(this.cookieService);	
+    this.logger.error('[ERROR] Impossible to logout user. Wrong or missing statements: cookie ', this.cookieService );
+  }	  
+```
+
 ## Example 2 - Handle error (T32)
 
 Before
@@ -92,3 +102,13 @@ handleError(error: any) {
         });
   }
 ```
+
+## Broken Tests
+![](https://i.imgur.com/jW7TrJG.jpg)
+
+![](https://i.imgur.com/5zRM2dh.png)
+
+![](https://i.imgur.com/1Fbwofg.png)
+
+
+
