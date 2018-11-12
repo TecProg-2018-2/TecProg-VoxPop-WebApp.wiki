@@ -34,16 +34,6 @@ log(message?: any, ...optionalParams: any[]) {}
 **Examples**
 
 ```ts
-this.logger.info('Error posting a Contact us message');
-this.logger.error(error);
-```
-
-```ts
-this.logger.info('Error status');
-this.logger.info(statusRequest);
-```
-
-```ts
 /**
  * Method responsible for call user logout into header	 * Method responsible for call user logout into header
  */	
