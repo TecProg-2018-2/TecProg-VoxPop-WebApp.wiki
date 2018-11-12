@@ -21,3 +21,8 @@
 * [Techniques](Techniques)
 
 ******
+
+#### Modulo 6
+* [Techniques](Techniques)
+
+******
