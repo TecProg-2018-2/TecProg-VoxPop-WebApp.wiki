@@ -23,6 +23,6 @@
 ******
 
 #### Modulo 6
-* [Techniques](Techniques)
+* [Techniques - Mod 6](Techniques---Mod-6)
 
 ******
