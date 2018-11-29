@@ -50,6 +50,19 @@ After
   }
 ```
 
+Test
+```ts
+it('Should show options when toggle option is clicked', fakeAsync(() => {
+    fixture.detectChanges();
+    const toggleButton = fixture.debugElement.nativeElement(By.css('[sidebar]'));
+    toggleButton[0].nativeElement.click();
+    tick();
+    fixture.detectChanges();
+    const list = fixture.debugElement.nativeElement(By.css('active'));
+    console.log(list[0]);
+}));
+```
+
 ## Example 2 -  Decomposition in atomic functions (T36)
 
 ```ts
