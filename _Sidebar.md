@@ -26,3 +26,8 @@
 * [Techniques - Mod 6](Techniques---Mod-6)
 
 ******
+
+#### Modulo 7
+* [Techniques - Mod 7](Techniques---Mod-7)
+
+******
