@@ -501,7 +501,7 @@ After
 ```
 
 ## Function paragraphs (T34 e T35)
-### Example 2
+### Example 1
 
 ```ts
   // Paragraph for styles of sidebar
@@ -536,7 +536,7 @@ After
     }
 ```
 
-## Example 3 - 
+## Example 2 - 
 ```ts
 // Paragraph for handle error
   /**
@@ -579,4 +579,22 @@ After
             });
         });
 }
+```
+
+### Example 3
+```ts
+  // Paragraph for filter page
+  filterRestrictPage(token: any) {
+    if (token === '') {
+      this.router.navigate(['login']);
+      return true;
+    }
+  }
+
+  filterLoginPage(token: any) {
+    if (token !== '') {
+      this.router.navigate(['']);
+      return true;
+    }
+  }
 ```
