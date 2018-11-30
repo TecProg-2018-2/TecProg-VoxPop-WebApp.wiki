@@ -1,6 +1,7 @@
 # Examples
 
-## Example 1 -  Decomposition in atomic functions (T36)
+## Decomposition in atomic functions (T36)
+### Example 1
 
 Before
 ```ts
@@ -63,7 +64,315 @@ it('Should show options when toggle option is clicked', fakeAsync(() => {
 }));
 ```
 
-## Example 2 -  Function paragraphs (T34 e T35)
+### Example 2
+
+Before
+```ts
+
+getUser(userId) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('users/' + userId.toString() + '/');
+    console.log('Making GET REQUEST USER ON URL: ' + endpoint);
+    return this.http.get(endpoint,  {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getVotedProposition(offset) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_votes/?limit=10&offset=' + offset);
+    console.log('Making GET REQUEST VOTED PROPOITION ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getSearchVotedProposition(offset, keyword) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_votes/?limit=10&offset=' + offset + '&query=' + keyword);
+    console.log('Making GET REQUEST SEARCH VOTED PROPOITION ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getMostCompatible() {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('statistics/most_compatible/');
+    console.log('Making GET MOST COMPATIBLE REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getProjects() {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('propositions/non_voted_by_user/');
+    console.log('Making GET PROJECTS REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getParliamentarian (limit, offset) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('parliamentarians/?limit=' + limit + '&offset=' + offset);
+    console.log('Making GET PARLIAMENTERIAN REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getSearchedParliamentarian (limit, offset, keyword: string) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('parliamentarians/?limit=' + limit + '&offset=' + offset + '&query=' + keyword);
+    console.log('Making QUERY REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getParlimentarianSpecific(parlimentaryId) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('parliamentarians/' + parlimentaryId + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getPropositionSpecific(propositionId) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('propositions/' + propositionId + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getPropositionSpecificSocialInfo(propositionId) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('propositions/' + propositionId + '/social_information_data/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getFollow(id) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_following/' + id + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET FOLLOW REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getFollowingParliamentarians(limit, offset) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_following/?limit=' + limit + '&offset=' + offset);
+    console.log('Making POST REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET FOLLOWING PARLIAMENTERIANS REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getSearchFollowingParliamentarians(limit, offset, keyword) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_following/?limit=' + limit + '&offset=' + offset + '&query=' + keyword);
+    console.log('Making POST REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET SEARCH FOLLOWING PARLIAMENTARIAN REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  putUser(user: UserModel, userId) {
+    const endpoint = this.baseURL.concat('users/' + userId.toString() + '/');
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    console.log('Making PUT REQUEST USER ON URL: ' + endpoint);
+    return this.http.patch(endpoint, JSON.stringify(user),  {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  postVote(vote: VoteModel) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_votes/');
+    console.log('Making POST REQUEST VOTE ON URL: ' + endpoint);
+    console.log(vote);
+    return this.http.post(endpoint, JSON.stringify(vote), {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  postFollow(id: Number) {
+    const jsonString = '{"parliamentary": ' + id + '}';
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_following/');
+    console.log('Making POST REQUEST FOLLOW ON URL: ' + endpoint);
+    console.log(jsonString);
+    return this.http.post(endpoint, jsonString, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  deleteFollow(id: Number) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_following/' + id + '/');
+    console.log('Making DELETE FOLLOW REQUEST ON URL: ' + endpoint);
+    return this.http.delete(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  updateVote(vote: VoteModel, id: number) {
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+    const endpoint = this.baseURL.concat('user_votes/' + id + '/');
+    console.log('Making PUT REQUEST VOTE ON URL: ' + endpoint);
+    console.log(vote);
+    return this.http.put(endpoint, JSON.stringify(vote), {headers: this.tokenHeader, observe: 'response'});
+  }
+
+```
+
+After
+```ts
+
+ // Método Criado
+  updateTokenValue(){
+    this.tokenValue = this.token.getToken();
+    this.tokenHeader = {'Content-Type': 'application/json', 'Authorization': this.tokenValue};
+  }
+//
+
+  getUser(userId) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('users/' + userId.toString() + '/');
+    console.log('Making GET REQUEST USER ON URL: ' + endpoint);
+    return this.http.get(endpoint,  {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getVotedProposition(offset) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_votes/?limit=10&offset=' + offset);
+    console.log('Making GET REQUEST VOTED PROPOITION ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getSearchVotedProposition(offset, keyword) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_votes/?limit=10&offset=' + offset + '&query=' + keyword);
+    console.log('Making GET REQUEST SEARCH VOTED PROPOITION ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+getMostCompatible() {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('statistics/most_compatible/');
+    console.log('Making GET MOST COMPATIBLE REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getProjects() {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('propositions/non_voted_by_user/');
+    console.log('Making GET PROJECTS REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getParliamentarian (limit, offset) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('parliamentarians/?limit=' + limit + '&offset=' + offset);
+    console.log('Making GET PARLIAMENTERIAN REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  getSearchedParliamentarian (limit, offset, keyword: string) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('parliamentarians/?limit=' + limit + '&offset=' + offset + '&query=' + keyword);
+    console.log('Making QUERY REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getParlimentarianSpecific(parlimentaryId) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('parliamentarians/' + parlimentaryId + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getPropositionSpecific(propositionId) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('propositions/' + propositionId + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getPropositionSpecificSocialInfo(propositionId) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('propositions/' + propositionId + '/social_information_data/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getFollow(id) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_following/' + id + '/');
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET FOLLOW REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getFollowingParliamentarians(limit, offset) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_following/?limit=' + limit + '&offset=' + offset);
+    console.log('Making POST REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET FOLLOWING PARLIAMENTERIANS REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+  getSearchFollowingParliamentarians(limit, offset, keyword) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_following/?limit=' + limit + '&offset=' + offset + '&query=' + keyword);
+    console.log('Making POST REQUEST USER ON URL: ' + endpoint);
+    this.headers = (this.tokenValue === '') ? this.headers : this.tokenHeader;
+    console.log('Making GET SEARCH FOLLOWING PARLIAMENTARIAN REQUEST ON URL: ' + endpoint);
+    return this.http.get(endpoint, {headers: this.headers, observe: 'response'});
+  }
+
+putUser(user: UserModel, userId) {
+    const endpoint = this.baseURL.concat('users/' + userId.toString() + '/');
+    this.updateTokenValue();
+    console.log('Making PUT REQUEST USER ON URL: ' + endpoint);
+    return this.http.patch(endpoint, JSON.stringify(user),  {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  postAuthentication(login: LoginModel) {
+    const endpoint = this.baseURL.concat('token_auth/');
+    console.log('Making POST AUTHENTICATION REQUEST ON URL: ' + endpoint);
+    return this.http.post(endpoint, JSON.stringify(login), {headers: this.headers, observe: 'response'});
+  }
+
+  postVote(vote: VoteModel) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_votes/');
+    console.log('Making POST REQUEST VOTE ON URL: ' + endpoint);
+    console.log(vote);
+    return this.http.post(endpoint, JSON.stringify(vote), {headers: this.tokenHeader, observe: 'response'});
+  }
+
+  postFollow(id: Number) {
+    const jsonString = '{"parliamentary": ' + id + '}';
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_following/');
+    console.log('Making POST REQUEST FOLLOW ON URL: ' + endpoint);
+    console.log(jsonString);
+    return this.http.post(endpoint, jsonString, {headers: this.tokenHeader, observe: 'response'});
+  }
+updateVote(vote: VoteModel, id: number) {
+    this.updateTokenValue();
+    const endpoint = this.baseURL.concat('user_votes/' + id + '/');
+    console.log('Making PUT REQUEST VOTE ON URL: ' + endpoint);
+    console.log(vote);
+    return this.http.put(endpoint, JSON.stringify(vote), {headers: this.tokenHeader, observe: 'response'});
+  }
+
+```
+
+## Function paragraphs (T34 e T35)
+### Example 2
 
 ```ts
   // Paragraph for styles of sidebar
