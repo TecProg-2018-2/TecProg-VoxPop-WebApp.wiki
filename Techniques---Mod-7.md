@@ -583,7 +583,7 @@ After
 
 ### Example 3
 ```ts
-  // Paragraph for filter page
+  // Paragraph to filter page
   filterRestrictPage(token: any) {
     if (token === '') {
       this.router.navigate(['login']);
