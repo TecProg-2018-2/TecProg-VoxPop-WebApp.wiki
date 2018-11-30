@@ -463,6 +463,43 @@ setUserAlert(style: string, alertMsg: string, statusUserName: boolean){
 }
 ```
 
+### Example 5 
+Before
+```ts
+  checkToken(token: any) {
+    if (token === '') {
+      return false;
+    } else {
+      document.getElementById('register').style.display = 'none';
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('deSuaOpiniao').style.display = 'block';
+      document.getElementById('profile').style.display = 'block';
+      document.getElementById('logout').style.display = 'block';
+      return true;
+    }
+  }
+```
+
+After
+```ts
+  checkToken(token: any) {
+    if (token === '') {
+      return false;
+    } else {
+      this.modifyStyle();
+      return true;
+    }
+  }
+
+  modifyStyle() {
+    document.getElementById('register').style.display = 'none';
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('deSuaOpiniao').style.display = 'block';
+    document.getElementById('profile').style.display = 'block';
+    document.getElementById('logout').style.display = 'block';
+  }
+```
+
 ## Function paragraphs (T34 e T35)
 ### Example 2
 
