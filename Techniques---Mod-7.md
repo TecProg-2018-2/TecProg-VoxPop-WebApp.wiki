@@ -51,19 +51,6 @@ After
   }
 ```
 
-Test
-```ts
-it('Should show options when toggle option is clicked', fakeAsync(() => {
-    fixture.detectChanges();
-    const toggleButton = fixture.debugElement.nativeElement(By.css('[sidebar]'));
-    toggleButton[0].nativeElement.click();
-    tick();
-    fixture.detectChanges();
-    const list = fixture.debugElement.nativeElement(By.css('active'));
-    console.log(list[0]);
-}));
-```
-
 ### Example 2
 
 Before
@@ -369,6 +356,111 @@ updateVote(vote: VoteModel, id: number) {
     return this.http.put(endpoint, JSON.stringify(vote), {headers: this.tokenHeader, observe: 'response'});
   }
 
+```
+
+### Example 3
+
+Before
+```ts
+  onKeyEmail(eventEmail: any) {
+
+    this.assert.ok(eventEmail === null || eventEmail === undefined, 'Dado inválido inserido' );
+    const email = eventEmail.target.value;
+    if (this.isEmailValid(email)){
+      document.getElementById('alert-email').style.display = 'none';
+      this.valueEmail = '';
+      this.statusEmail = true;
+      this.borderColor('email', this.colorSucess);
+    } else {
+      document.getElementById('alert-email').style.display = 'block';
+      this.valueEmail = 'Formato do E-mail está incorreto';
+      this.statusEmail = false;
+      this.borderColor('email', this.colorDanger);
+    } if (email.length < 4) {
+      document.getElementById('alert-email').style.display = 'block';
+      this.valueEmail = 'Formato do E-mail está incorreto';
+      this.statusEmail = false;
+      this.borderColor('email', this.colorDanger);
+    }
+  }
+```
+
+After
+```ts
+onKeyEmail(eventEmail: any) {
+
+    this.assert.ok(eventEmail === null || eventEmail === undefined, 'Dado inválido inserido');
+    const email = eventEmail.target.value;
+    if (this.isEmailValid(email) && email.length >= 4) {
+        alertEmail('none', '', true);
+        this.borderColor('email', this.colorSucess);
+    } else {
+        alertEmail('block', 'Formato do E-mail está incorreto', false);
+        this.borderColor('email', this.colorDanger);
+    }
+}
+
+alertEmail(style: string, valueEmailMsg: string, statusEmail: boolean){
+    document.getElementById('alert-email').style.display = style;
+    this.valueEmail = valueEmailMsg;
+    this.statusEmail = statusEmail;
+}
+```
+
+### Example 4
+Before
+```ts
+  onKeyUsername(eventUsername: any) {
+    this.assert.ok(eventUsername === null || eventUsername === undefined, 'O dado obtido é nulo.');
+    let username = eventUsername.target.value;
+
+    const validUsername = this.isUsernameValid(username);
+
+      if (validUsername) {
+        document.getElementById('alert-username').style.display = 'none';
+        this.valueUsername = '';
+        this.statusUsername = true;
+        this.borderColor('username', this.colorSucess);
+      } else {
+        document.getElementById('alert-username').style.display = 'block';
+        this.valueUsername = 'Nome de usuário inválido';
+        this.statusUsername = false;
+        this.borderColor('username', this.colorDanger);
+      } if (!this.isUsernameSizeValid(username)) {
+        document.getElementById('alert-username').style.display = 'block';
+        this.valueUsername = 'Nome de usuário deve ter entre 4 e 20 caracteres';
+        this.statusUsername = false;
+        this.borderColor('username', this.colorDanger);
+      }
+
+  }
+```
+
+After
+```ts
+onKeyUsername(eventUsername: any) {
+    this.assert.ok(eventUsername === null || eventUsername === undefined, 'O dado obtido é nulo.');
+    let username = eventUsername.target.value;
+
+    const validUsername = this.isUsernameValid(username);
+
+    if (validUsername) {
+        this.setUserAlert('none', '', true);
+        this.borderColor('username', this.colorSucess);
+    } else {
+        this.setUserAlert('block', 'Nome de usuário inválido', false);
+        this.borderColor('username', this.colorDanger);
+    } if (!this.isUsernameSizeValid(username)) {
+        this.setUserAlert('block', 'Nome de usuário deve ter entre 4 e 20 caracteres', false);
+        this.borderColor('username', this.colorDanger);
+    }
+}
+
+setUserAlert(style: string, alertMsg: string, statusUserName: boolean){
+    document.getElementById('alert-username').style.display = style;
+    this.valueUsername = alertMsg;
+    this.statusUsername = statusUserName;
+}
 ```
 
 ## Function paragraphs (T34 e T35)
